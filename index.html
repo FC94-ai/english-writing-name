@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>English Writing Competition</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
         * {
             margin: 0;
@@ -27,11 +28,46 @@
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
         }
 
-        h1 {
-            text-align: center;
-            color: #333;
+        .header-section {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 30px;
+            align-items: center;
             margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .header-section {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        h1 {
+            color: #333;
             font-size: 2.5em;
+        }
+
+        .qr-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .qr-container h3 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1em;
+        }
+
+        #qrcode {
+            display: inline-block;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
         }
 
         .input-section {
@@ -226,7 +262,15 @@
 </head>
 <body>
     <div class="container">
-        <h1>✏️ English Writing Competition</h1>
+        <div class="header-section">
+            <div>
+                <h1>✏️ English Writing Competition</h1>
+            </div>
+            <div class="qr-container">
+                <h3>Scan to Join:</h3>
+                <div id="qrcode"></div>
+            </div>
+        </div>
 
         <div class="input-section">
             <div class="form-group">
@@ -265,6 +309,19 @@
     <script>
         let entries = [];
         const secret = "the quick brown fox jumps over the lazy dog";
+
+        // Generate QR Code on page load
+        window.addEventListener('load', function() {
+            const currentUrl = window.location.href;
+            new QRCode(document.getElementById("qrcode"), {
+                text: currentUrl,
+                width: 150,
+                height: 150,
+                colorDark: "#667eea",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        });
 
         function similarity(str1, str2) {
             const longer = str1.length > str2.length ? str1 : str2;
