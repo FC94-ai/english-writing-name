@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+
+    const name=
+        document.getElementById('name').value;
+
+    const sentence=
+        document.getElementById('sentence').value;
+
+    if(name==='' || sentence==='') return;
+
+    const score=
+        similarity(sentence.toLowerCase(),secretWord);
+
+    stories.push({
+        name,
+        sentence,
+        score
+    });
+
+    stories.sort((a,b)=>b.score-a.score);
+
+    updateRanking();
+
+    document.getElementById('sentence').value='';
+}
+
+function updateRanking(){
+
+    const ranking=
+        document.getElementById('ranking');
+
+    ranking.innerHTML='';
+
+    stories.forEach((s,index)=>{
+
+        const div=
+            document.createElement('div');
+
+        div.className='entry';
+
+        div.innerHTML=
+            '<b>#'+(index+1)+'</b><br><br>'+
+            '👤 '+s.name+'<br><br>'+
+            '✍️ '+s.sentence+'<br><br>'+
+            '⭐ Similarity: '+s.score;
+
+        ranking.appendChild(div);
+    });
+}
+
+function showWinner(){
+
+    if(stories.length===0) return;
+
+    const winner=stories[0];
+
+    document.getElementById('winner').innerHTML=
+        '🏆 Winner: '+winner.name+
+        '<br><br>'+
+        winner.sentence;
+}
+
+</script>
+
+</body>
+</html>
